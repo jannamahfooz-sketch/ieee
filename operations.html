@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations | IEEE Region E</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { --primary: #ff6b00; --bg: #050505; --text: #ffffff; --glass: rgba(255, 255, 255, 0.05); --border: rgba(255, 255, 255, 0.1); }
+        body.light-mode { --bg: #f0f0f5; --text: #1a1a1a; --glass: rgba(0, 0, 0, 0.05); --border: rgba(0, 0, 0, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: 0.4s; }
+        body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        header { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 1200px; z-index: 1000; background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 50px; padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 900; font-size: 1.5rem; } .logo span { color: var(--primary); }
+        nav { display: flex; align-items: center; gap: 10px; }
+        nav ul { display: flex; list-style: none; gap: 5px; }
+        nav ul li a { color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; padding: 8px 12px; border-radius: 20px; }
+        #theme-toggle { background: none; border: none; cursor: pointer; color: var(--text); font-size: 1.2rem; }
+        .join-btn-top { background: var(--primary); color: #000 !important; padding: 8px 20px !important; border-radius: 20px !important; }
+        
+        .page-container { display: flex; flex-wrap: wrap; gap: 50px; padding: 150px 8% 60px; align-items: center; flex-direction: row-reverse; }
+        .image-side { flex: 1; min-width: 350px; position: relative; perspective: 1500px; }
+        .frame-3d { padding: 20px; background: rgba(255,107,0,0.05); border: 2px solid var(--primary); border-radius: 40px; transform: rotateY(20deg) rotateX(10deg); transition: 0.7s; box-shadow: -30px 40px 60px rgba(0,0,0,0.5); }
+        .frame-3d:hover { transform: rotate(0) scale(1.03); box-shadow: 0 0 50px rgba(255,107,0,0.4); }
+        .frame-3d img { width: 100%; border-radius: 25px; display: block; animation: wave 8s ease-in-out infinite; }
+        @keyframes wave { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+        .cards-side { flex: 1.2; min-width: 350px; display: flex; flex-direction: column; gap: 20px; }
+        .title-3d { font-size: 4rem; font-weight: 900; letter-spacing: 5px; margin-bottom: 20px; background: linear-gradient(to right, var(--text), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card { background: var(--glass); padding: 40px; border-radius: 30px; border: 1px solid var(--border); backdrop-filter: blur(10px); direction: rtl; text-align: right; border-left: 6px solid var(--primary); transition: 0.4s; }
+        .card:hover { background: rgba(255,107,0,0.05); transform: translateY(-10px); }
+        .card h2 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .card p { font-family: 'Tajawal'; font-size: 1.3rem; line-height: 1.7; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">REGION <span>E</span></div>
+        <nav><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="rd.html">R&D</a></li><li><a href="operations.html">Operations</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="hr.html">HR</a></li><li><a href="join.html" class="join-btn-top">Join Us</a></li></ul><button id="theme-toggle">🌓</button></nav>
+    </header>
+
+    <section class="page-container">
+        <div class="image-side" data-aos="fade-left">
+            <div class="frame-3d">
+                <img src="WhatsApp Image 2026-04-24 at 12.07.21 PM (1).jpeg" alt="Operations Segment">
+            </div>
+        </div>
+        <div class="cards-side">
+            <h1 class="title-3d">OPERATIONS</h1>
+            <div class="card" data-aos="fade-right">
+                <h2>> Logistics</h2>
+                <p>تأمين القاعات، الموارد المادية، والخدمات اللوجستية لضمان سير الفعاليات بمنتهى الكفاءة والاحترافية الميدانية.</p>
+            </div>
+            <div class="card" data-aos="fade-right" data-aos-delay="200">
+                <h2>> Organizing</h2>
+                <p>تخطيط وإدارة الحشود، التنظيم المتقن لكل تفاصيل الفعالية، وضمان الانضباط التام لتقديم تجربة استثنائية.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); toggleBtn.textContent = '☀️'; }
+        toggleBtn.addEventListener('click', () => { document.body.classList.toggle('light-mode'); let t = document.body.classList.contains('light-mode') ? 'light' : 'dark'; toggleBtn.textContent = t === 'light' ? '☀️' : '🌓'; localStorage.setItem('theme', t); });
+    </script>
+</body>
+</html>

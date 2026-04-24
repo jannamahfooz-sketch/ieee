@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | IEEE Region E</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { --primary: #ff6b00; --bg: #050505; --text: #ffffff; --glass: rgba(255, 255, 255, 0.05); --border: rgba(255, 255, 255, 0.1); --gradient: linear-gradient(90deg, #333 0%, #fbd8bc 25%, #ff6b00 50%, #b34a00 75%, #333 100%); }
+        body.light-mode { --bg: #f0f0f5; --text: #1a1a1a; --glass: rgba(0, 0, 0, 0.05); --border: rgba(0, 0, 0, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        header { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 1200px; z-index: 1000; background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 50px; padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; } .logo span { color: var(--primary); }
+        nav { display: flex; align-items: center; gap: 10px; }
+        nav ul { display: flex; list-style: none; gap: 5px; }
+        nav ul li a { color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; padding: 8px 12px; border-radius: 20px; }
+        nav ul li a:hover { color: var(--primary); background: rgba(255,107,0,0.1); }
+        #theme-toggle { background: none; border: none; cursor: pointer; color: var(--text); font-size: 1.2rem; margin-left: 10px; }
+        .join-btn-top { background: var(--primary); color: #000 !important; padding: 8px 20px !important; border-radius: 20px !important; box-shadow: 0 4px 15px rgba(255,107,0,0.3); }
+        .gradient-bar { width: 85%; height: 55px; background: var(--gradient); background-size: 200% auto; margin: 180px auto 50px; border-radius: 10px; animation: grad 4s linear infinite; box-shadow: 0 0 40px rgba(255,107,0,0.3); }
+        @keyframes grad { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .hero { text-align: center; padding-bottom: 100px; }
+        .hero h1 { font-family: 'Tajawal'; font-size: 4.5rem; font-weight: 900; margin-bottom: 35px; }
+        .cta { padding: 18px 45px; font-size: 1.2rem; font-weight: 900; color: var(--text); border: 2px solid var(--primary); background: transparent; border-radius: 40px; text-decoration: none; display: inline-block; }
+        .cta:hover { background: var(--primary); color: #000; box-shadow: 0 0 50px rgba(255,107,0,0.5); transform: translateY(-5px) scale(1.05); }
+        footer { padding: 40px; text-align: center; color: #666; font-size: 0.85rem; }
+        @media (max-width: 900px) { nav ul { display: none; } .hero h1 { font-size: 2.8rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">REGION <span>E</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rd.html">R&D</a></li>
+                <li><a href="operations.html">Operations</a></li>
+                <li><a href="marketing.html">Marketing</a></li>
+                <li><a href="hr.html">HR</a></li>
+                <li><a href="join.html" class="join-btn-top">Join Us</a></li>
+            </ul>
+            <button id="theme-toggle">🌓</button>
+        </nav>
+    </header>
+    <div class="gradient-bar" data-aos="zoom-in"></div>
+    <section class="hero">
+        <h1 data-aos="fade-up">مستقبل الابتكار يبدأ من هنا</h1>
+        <a href="about.html" class="cta" data-aos="fade-up" data-aos-delay="200">EXPLORE OUR WORLD</a>
+    </section>
+    <footer>.IEEE Region E – Built to be Different 2026 ©</footer>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); toggleBtn.textContent = '☀️'; }
+        toggleBtn.addEventListener('click', () => { document.body.classList.toggle('light-mode'); let t = document.body.classList.contains('light-mode') ? 'light' : 'dark'; toggleBtn.textContent = t === 'light' ? '☀️' : '🌓'; localStorage.setItem('theme', t); });
+    </script>
+</body>
+</html>

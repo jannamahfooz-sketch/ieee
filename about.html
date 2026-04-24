@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | IEEE Region E</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { --primary: #ff6b00; --bg: #050505; --text: #ffffff; --glass: rgba(255, 255, 255, 0.05); --border: rgba(255, 255, 255, 0.1); }
+        body.light-mode { --bg: #f0f0f5; --text: #1a1a1a; --glass: rgba(0, 0, 0, 0.05); --border: rgba(0, 0, 0, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: 0.4s; }
+        body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        header { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 1200px; z-index: 1000; background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 50px; padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 900; font-size: 1.5rem; } .logo span { color: var(--primary); }
+        nav { display: flex; align-items: center; gap: 10px; }
+        nav ul { display: flex; list-style: none; gap: 5px; }
+        nav ul li a { color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; padding: 8px 12px; border-radius: 20px; }
+        #theme-toggle { background: none; border: none; cursor: pointer; color: var(--text); font-size: 1.2rem; }
+        .join-btn-top { background: var(--primary); color: #000 !important; padding: 8px 20px !important; border-radius: 20px !important; }
+        
+        /* Master Image Styling */
+        .page-container { display: flex; flex-wrap: wrap; gap: 60px; padding: 160px 8% 60px; align-items: center; }
+        .image-side { flex: 1; min-width: 350px; position: relative; perspective: 1000px; }
+        .img-backdrop { position: absolute; top: 0; left: 0; width: 80%; height: 80%; background: linear-gradient(45deg, var(--primary), transparent); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; z-index: -1; filter: blur(50px); opacity: 0.4; animation: morph 8s infinite alternate; }
+        @keyframes morph { 0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 100% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; } }
+        
+        .master-frame { padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; backdrop-filter: blur(10px); transform: rotateY(-15deg); transition: 0.6s; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .master-frame:hover { transform: rotateY(0deg) scale(1.05); box-shadow: 0 0 50px rgba(255,107,0,0.4); }
+        .master-frame img { width: 100%; border-radius: 20px; display: block; border: 2px solid var(--primary); }
+        
+        .text-side { flex: 1.2; min-width: 350px; direction: rtl; }
+        .text-side h1 { font-size: 3.5rem; color: var(--primary); margin-bottom: 25px; font-family: 'Tajawal'; }
+        .text-side p { font-family: 'Tajawal'; font-size: 1.5rem; line-height: 1.8; margin-bottom: 40px; }
+        .about-badge { display: inline-block; padding: 15px 30px; background: var(--glass); border-radius: 20px; border-right: 6px solid var(--primary); font-family: 'Montserrat'; font-weight: 700; }
+        @media (max-width: 900px) { .page-container { flex-direction: column-reverse; } .master-frame { transform: none; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">REGION <span>E</span></div>
+        <nav><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="rd.html">R&D</a></li><li><a href="operations.html">Operations</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="hr.html">HR</a></li><li><a href="join.html" class="join-btn-top">Join Us</a></li></ul><button id="theme-toggle">🌓</button></nav>
+    </header>
+
+    <section class="page-container">
+        <div class="text-side" data-aos="fade-left">
+            <h1>من نحن؟</h1>
+            <p>نحن مجتمع تقني يهدف لبناء مهارات طلاب ما قبل الجامعة في السويس، نركز على الابتكار، القيادة، والتكنولوجيا الحديثة لتمكين الجيل القادم من قادة التكنولوجيا.</p>
+            <div class="about-badge">
+                <span style="color:var(--primary)">WE ARE</span> REGION E <br>
+                <small style="color:#888; font-weight:400">For Pre-university Students</small>
+            </div>
+        </div>
+        <div class="image-side" data-aos="fade-right">
+            <div class="img-backdrop"></div>
+            <div class="master-frame">
+                <img src="WhatsApp Image 2026-04-24 at 12.07.22 PM.jpeg" alt="Who are we">
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); toggleBtn.textContent = '☀️'; }
+        toggleBtn.addEventListener('click', () => { document.body.classList.toggle('light-mode'); let t = document.body.classList.contains('light-mode') ? 'light' : 'dark'; toggleBtn.textContent = t === 'light' ? '☀️' : '🌓'; localStorage.setItem('theme', t); });
+    </script>
+</body>
+</html>
